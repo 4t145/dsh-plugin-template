@@ -64,7 +64,21 @@ npm exec --package=./4t145-create-dsh-plugin-0.1.0.tgz -- create-dsh-plugin gree
 node bin/index.js greet
 ```
 
-## 发布到 npm
+## 发布到 npm（GitHub Actions 自动发布）
+
+仓库 [4t145/dsh-plugin-template](https://github.com/4t145/dsh-plugin-template) 内置 `.github/workflows/publish.yml`：
+
+- 推送 `v<版本号>` 标签（如 `v0.1.0`）→ CI 运行 `npm test` 后自动 `npm publish`
+- 标签必须与 `package.json` 的 `version` 一致，否则 CI 报错中止
+- npm token 存放在仓库的 `NPM_TOKEN` secret 中（GitHub → Settings → Secrets and variables → Actions），更换 token 用：
+
+```sh
+printf '%s' "$TOKEN" | gh secret set NPM_TOKEN --repo 4t145/dsh-plugin-template
+```
+
+手动触发：Actions 页面的 **publish** workflow → Run workflow（只跑检查，不发布）。
+
+## 发布到 npm（手动）
 
 ```sh
 npm publish    # 之后即可全局使用 npx @4t145/create-dsh-plugin@latest <name>
