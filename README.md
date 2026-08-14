@@ -64,22 +64,40 @@ npm exec --package=./4t145-create-dsh-plugin-0.1.0.tgz -- create-dsh-plugin gree
 node bin/index.js greet
 ```
 
-## 发布到 npm（GitHub Actions 自动发布）
+## 发布到 npm（GitHub Actions + Trusted Publishing）
 
-仓库 [4t145/dsh-plugin-template](https://github.com/4t145/dsh-plugin-template) 内置 `.github/workflows/publish.yml`：
+仓库 [4t145/dsh-plugin-template](https://github.com/4t145/dsh-plugin-template) 内置 `.github/workflows/publish.yml`，采用 npm 官方的 **Trusted Publishing（OIDC）**：CI 不需要任何 npm token，GitHub Actions 通过 OIDC 短期凭证自动认证并发布，同时自动生成 provenance（供应链证明）。
 
-- 推送 `v<版本号>` 标签（如 `v0.1.0`）→ CI 运行 `npm test` 后自动 `npm publish`
+- 推送 `v<版本号>` 标签（如 `v0.1.0`）→ CI 先跑 `npm test`，再自动 `npm publish`
 - 标签必须与 `package.json` 的 `version` 一致，否则 CI 报错中止
-- npm token 存放在仓库的 `NPM_TOKEN` secret 中（GitHub → Settings → Secrets and variables → Actions）
-- **重要**：npm 账号开启 2FA 时，token 必须在创建时勾选 **Bypass 2FA**（Granular Access Token → Publish packages → bypass 2fa），否则发布会 403 失败
-- 更换 token 用：
+- 工作流已声明 `permissions: id-token: write`（OIDC 必需）
+
+### 一次性配置（首次发布前完成）
+
+1. **首次发布**：包必须先存在于 npm 才能配置 trusted publisher。在本机执行（需要 2FA 验证码）：
 
 ```sh
-printf '%s' "$TOKEN" | gh secret set NPM_TOKEN --repo 4t145/dsh-plugin-template
+cd /home/atlas/Github/dsh-plugin-template
+npm login        # 如尚未登录
+npm publish      # 会要求输入 OTP
 ```
 
-手动触发：Actions 页面的 **publish** workflow → Run workflow（只跑检查，不发布）。
+2. **添加 trusted publisher**：打开 https://www.npmjs.com/package/@4t145/create-dsh-plugin/settings → **Trusted publishing** 区域：
 
+| 字段 | 值 |
+|---|---|
+| Provider | GitHub Actions |
+| Organization or user | `4t145` |
+| Repository | `dsh-plugin-template` |
+| Workflow filename | `publish.yml`（只填文件名，带扩展名） |
+| Environment name | 留空 |
+| Allowed actions | `npm publish` |
+
+3. 之后每次发版：`npm version patch && git push --follow-tags`（或手动打 `v<版本>` 标签推送），CI 自动发布。
+
+4. （可选，推荐）发布验证通过后，在包设置页把 **Publishing access** 改为 *Require two-factor authentication and disallow tokens*，并删除 npm 账户里旧的 token。
+
+手动触发：Actions 页面的 **publish** workflow → Run workflow（只跑检查，不发布）。
 ## 发布到 npm（手动）
 
 ```sh

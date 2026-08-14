@@ -29,5 +29,9 @@
   "license": "MIT",
   "publishConfig": {
     "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/4t145/dsh-plugin-template.git"
   }
 }
