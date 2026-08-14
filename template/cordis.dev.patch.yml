@@ -1,0 +1,6 @@
+# 本地开发覆盖层：dsh web --patch <此文件的绝对路径>（或 dsh --profile web --patch ...）。
+# Loader 以 profile 目录为基准解析相对路径，因此这里必须使用绝对路径（见官方文档「第一个插件」）。
+# 该文件由 create-dsh-plugin 生成，移动项目后请重新生成或手动更新路径。
+- insert:
+    - id: __PLUGIN_ID__
+      name: '__ABSOLUTE_SRC_PATH__'

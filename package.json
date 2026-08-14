@@ -1,0 +1,33 @@
+{
+  "name": "@4t145/create-dsh-plugin",
+  "version": "0.1.0",
+  "description": "Scaffold a new DeepSeek Harness (DSH) plugin project in TypeScript, ready for npx.",
+  "type": "module",
+  "bin": {
+    "create-dsh-plugin": "bin/index.js"
+  },
+  "files": [
+    "bin",
+    "template",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node test/e2e.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "deepseek",
+    "harness",
+    "dsh",
+    "plugin",
+    "scaffold",
+    "typescript",
+    "cordis"
+  ],
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  }
+}
