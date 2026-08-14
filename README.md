@@ -70,7 +70,9 @@ node bin/index.js greet
 
 - 推送 `v<版本号>` 标签（如 `v0.1.0`）→ CI 运行 `npm test` 后自动 `npm publish`
 - 标签必须与 `package.json` 的 `version` 一致，否则 CI 报错中止
-- npm token 存放在仓库的 `NPM_TOKEN` secret 中（GitHub → Settings → Secrets and variables → Actions），更换 token 用：
+- npm token 存放在仓库的 `NPM_TOKEN` secret 中（GitHub → Settings → Secrets and variables → Actions）
+- **重要**：npm 账号开启 2FA 时，token 必须在创建时勾选 **Bypass 2FA**（Granular Access Token → Publish packages → bypass 2fa），否则发布会 403 失败
+- 更换 token 用：
 
 ```sh
 printf '%s' "$TOKEN" | gh secret set NPM_TOKEN --repo 4t145/dsh-plugin-template
